@@ -5,7 +5,7 @@ We explored how students can keep shared movement agreements clear and voluntary
 ## Contents
 
 ```text
-package/
+FoxPact-submission/
 ├── README.md
 ├── 01-research/
 │   ├── critical-items.md
