@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared terms · Function prototype</title>
+<style>
+  :root { --ink:#172c36; --muted:#52666c; --paper:#f7f5ed; --card:#fffef9; --line:#d6ddd4; --green:#245f4e; --soft:#e7f0e9; --sand:#f8ebd4; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 system-ui,sans-serif; }
+  main { max-width:1180px; margin:auto; padding:42px 24px 60px; }
+  header { max-width:770px; margin-bottom:28px; }
+  .eyebrow { color:var(--green); font-size:.76rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font-family:Georgia,serif; font-weight:500; font-size:clamp(2.4rem,5vw,4.2rem); line-height:1.08; letter-spacing:-.035em; margin:12px 0 18px; }
+  h2 { font-size:1.3rem; line-height:1.25; margin:0 0 15px; } h3 { font-size:1rem; margin:0 0 8px; }
+  p { margin:0 0 14px; } .muted, small { color:var(--muted); } small { display:block; font-size:.85rem; }
+  .layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr); gap:22px; align-items:start; }
+  .stack { display:grid; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:0 8px 30px #172c3605; }
+  .terms { border-top:5px solid var(--green); }
+  .badge { display:inline-block; padding:4px 10px; border-radius:99px; background:var(--soft); font-size:.78rem; font-weight:700; margin-bottom:16px; }
+  .summary { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0 22px; }
+  .summary div { padding:12px 0; border-bottom:1px solid var(--line); }
+  dt { color:var(--muted); font-size:.8rem; } dd { margin:3px 0 0; font-weight:650; }
+  .rule { margin:12px 0; padding-left:14px; border-left:3px solid var(--line); }
+  .rule strong { display:block; }
+  button, select { font:inherit; border-radius:9px; min-height:44px; }
+  button { padding:10px 15px; background:var(--green); color:white; border:1px solid var(--green); cursor:pointer; font-weight:600; }
+  button.secondary { background:transparent; color:var(--ink); border-color:#a7b8ad; }
+  button:disabled { opacity:.43; cursor:not-allowed; }
+  button:hover:not(:disabled) { filter:brightness(.94); }
+  :focus-visible { outline:3px solid #b57921; outline-offset:3px; }
+  select { padding:8px 10px; border:1px solid #97aaa0; color:var(--ink); background:var(--card); width:100%; }
+  label { display:block; font-weight:650; margin-bottom:7px; }
+  .actions { display:flex; flex-wrap:wrap; gap:9px; margin:14px 0; }
+  .actions button { flex:1 1 145px; }
+  .status { padding:15px 20px; border-radius:12px; background:var(--soft); margin:0 0 22px; min-height:56px; }
+  .pending { border-color:#d5bc8d; background:#fffaf0; }
+  .pending .badge { background:var(--sand); }
+  .person { padding:16px 0; border-bottom:1px solid var(--line); }
+  .person:last-child { border:0; padding-bottom:0; }
+  .person h3 { display:flex; justify-content:space-between; gap:12px; }
+  .person h3 span { font-size:.85rem; font-weight:500; }
+  .person p { margin:4px 0; }
+  details { margin-top:14px; } summary { cursor:pointer; font-weight:650; padding:5px 0; }
+  .record-list { padding-left:21px; font-size:.86rem; color:var(--muted); }
+  .archived { border-top:1px solid var(--line); margin-top:16px; padding-top:18px; }
+  .notice { color:var(--muted); font-size:.86rem; margin-top:16px; }
+  .check { display:flex; gap:10px; align-items:start; margin-top:17px; font-size:.92rem; font-weight:400; }
+  input[type=checkbox] { width:20px; height:20px; accent-color:var(--green); flex-shrink:0; }
+  [hidden] { display:none !important; }
+  footer { max-width:760px; font-size:.86rem; color:var(--muted); margin-top:28px; }
+  @media (max-width:800px) { .layout { grid-template-columns:1fr; } main { padding:28px 16px; } .card { padding:21px; } }
+  @media (prefers-reduced-motion:no-preference) { button { transition:background .15s; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Function prototype · Example only</div>
+    <h1>Walk, on shared terms.</h1>
+    <p class="muted">Three fictional classmates. One readable agreement. Explore what stays the same when someone proposes a change or chooses to leave.</p>
+  </header>
+  <div id="message" class="status" role="status" aria-live="polite">Read the invitation before responding. The example starts only after A, B and C accept.</div>
+  <div class="layout">
+    <div class="stack">
+      <section class="card terms" aria-labelledby="terms-title">
+        <span class="badge" id="version-label">Invitation · Version 1</span>
+        <h2 id="terms-title">What you would agree to</h2>
+        <dl class="summary">
+          <div><dt>Activity</dt><dd id="activity"></dd></div>
+          <div><dt>Period</dt><dd id="period"></dd></div>
+          <div><dt>Record source</dt><dd id="source"></dd></div>
+          <div><dt>People</dt><dd id="people-terms"></dd></div>
+        </dl>
+        <div class="rule"><strong>What counts</strong><span id="completion-rule"></span></div>
+        <div class="rule"><strong>What the record means</strong><span id="source-meaning"></span></div>
+        <div class="rule"><strong>What the group sees</strong><span id="visibility"></span></div>
+        <div class="rule"><strong>Changing the agreement</strong>A proposal leaves the accepted version in place. Every remaining active member must accept before a replacement starts a fresh period. Earlier records stay with the old version.</div>
+        <div class="rule"><strong>Declining or leaving</strong>Decline the invitation privately, with no reason. Once active, leave without a reason; the group sees “Withdrawn” and retains your earlier records. Leaving cancels any pending proposal. Others may continue.</div>
+        <div class="rule"><strong>At the end</strong>The period closes. Reported completion, reported non-completion, withdrawal and unresolved information stay distinct. Missing information is never treated as non-completion.</div>
+      </section>
+      <section id="proposal" class="card pending" aria-labelledby="proposal-title" hidden>
+        <span id="proposal-version" class="badge"></span>
+        <h2 id="proposal-title">Proposed: three walks</h2>
+        <p>A new one-week period, with three separate walks. No distance or duration minimum. Separate walks remain allowed. Record source, visibility, leaving and ending rules stay the same.</p>
+        <p><strong>The active agreement above still applies.</strong> Declining cancels this proposal; it does not erase the active terms or records.</p>
+        <p id="proposal-acceptances" class="muted"></p>
+      </section>
+      <section class="card" aria-labelledby="group-title">
+        <h2 id="group-title">Group view</h2>
+        <p id="group-intro" class="muted"></p>
+        <div id="group-records"></div>
+      </section>
+      <section class="card" aria-labelledby="history-title">
+        <h2 id="history-title">Earlier agreements</h2>
+        <p id="history-empty" class="muted">No replacement has started. The current records are shown above.</p>
+        <div id="history"></div>
+      </section>
+    </div>
+    <aside class="stack" aria-label="Example controls">
+      <section class="card" aria-labelledby="person-title">
+        <h2 id="person-title">Your response</h2>
+        <label for="person">Example person</label>
+        <select id="person"><option value="B">Classmate B</option><option value="A">Classmate A</option><option value="C">Classmate C</option></select>
+        <p class="notice">The facilitator switches roles openly. This shared screen does not keep responses secret from its operator. No decline reason is collected; in a fixed group, others may still infer who did not accept.</p>
+        <p id="person-state"></p>
+        <div id="invitation-actions">
+          <label class="check"><input id="read-terms" type="checkbox"><span>I have read the activity, completion rule, period, source, visibility and change/exit rules.</span></label>
+          <div class="actions"><button id="accept">Accept these terms</button><button id="decline" class="secondary">Decline privately</button></div>
+        </div>
+        <div id="active-actions" hidden>
+          <div id="self-actions" class="actions"><button id="report-complete">Report complete</button><button id="report-incomplete" class="secondary">Report not complete</button></div>
+          <div id="device-actions" class="actions" hidden><button id="dispute" class="secondary">Dispute sample data</button></div>
+          <div id="replacement-actions" hidden>
+            <label class="check"><input id="read-proposal" type="checkbox"><span>I have read the proposed replacement and understand it starts a new period.</span></label>
+            <div class="actions"><button id="accept-proposal">Accept replacement</button><button id="decline-proposal" class="secondary">Keep current agreement</button></div>
+          </div>
+          <div class="actions"><button id="withdraw" class="secondary">Withdraw without a reason</button></div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="facilitator-title">
+        <h2 id="facilitator-title">Facilitator controls</h2>
+        <label for="mode">Source for the initial invitation</label>
+        <select id="mode"><option value="self-report">Self-report</option><option value="sample-device">Sample device data</option></select>
+        <p class="notice">Choose before anyone accepts. To redesign the initial invitation, reset the example first.</p>
+        <div class="actions"><button id="propose" class="secondary">Propose three walks</button><button id="receive" class="secondary">Add sample data</button><button id="end" class="secondary">End the period</button></div>
+        <p class="notice">A proposal is made by the selected active person. Sample data applies to that person. Ending stands for the agreed period having elapsed; this example has no clock.</p>
+        <div class="actions"><button id="reset" class="secondary">Reset entire example</button></div>
+        <small>Reset clears every response, record and earlier version. Nothing is saved when you reload or close this page.</small>
+      </section>
+    </aside>
+  </div>
+  <footer>No real account, activity or phone is connected. Sample device data is made up and never proves completion. This slice explores consent and record meaning; it has no money or stake mechanism.</footer>
+</main>
+<script src="06-agreement-engine.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const api = window.AgreementPrototype;
+let engine = api.createEngine();
+const sourceName = mode => mode === 'self-report' ? 'Self-report' : 'Sample device data';
+const nameList = ids => ids.length ? ids.join(', ') : 'Nobody yet';
+function text(id, value) { $(id).textContent = value; }
+function node(tag, value, className) { const element = document.createElement(tag); element.textContent = value; if (className) element.className = className; return element; }
+function show(id, visible) { $(id).hidden = !visible; }
+function renderMembers(target, agreement) {
+  target.replaceChildren();
+  Object.entries(agreement.members).forEach(([id, value]) => {
+    const row = node('div', '', 'person');
+    const heading = node('h3', `Classmate ${id}`);
+    heading.append(node('span', value.membership === 'withdrawn' ? 'Withdrawn' : agreement.closedAs ? 'Period closed' : 'Participating'));
+    const summary = api.recordSummary(value);
+    row.append(heading, node('p', `${value.membership === 'withdrawn' ? 'Earlier record: ' : ''}${summary.label}`), node('small', `${summary.source}. ${summary.meaning}`));
+    if (value.membership === 'withdrawn') row.append(node('small', 'Withdrawal is distinct from non-completion. No reason is shared.'));
+    if (value.records.length) {
+      const details = document.createElement('details');
+      details.append(node('summary', 'Record history for this period'));
+      const list = node('ol', '', 'record-list');
+      value.records.forEach(record => list.append(node('li', api.recordSummary({ records: [record] }).label + ' · ' + record.source)));
+      details.append(list); row.append(details);
+    }
+    target.append(row);
+  });
+}
+function render() {
+  const state = engine.getState(), person = $('person').value;
+  const agreement = state.active, currentTerms = agreement ? agreement.terms : state.invitation.terms;
+  const value = agreement?.members[person], canAct = state.phase === 'active' && value?.membership === 'active';
+  const last = value?.records.at(-1);
+  text('version-label', agreement ? `Version ${agreement.version} · ${state.phase === 'active' ? 'Active' : 'Closed'}` : 'Invitation · Version 1');
+  text('terms-title', agreement ? 'The accepted agreement' : 'What you would agree to');
+  text('activity', `${currentTerms.walks} walks`); text('period', currentTerms.period); text('source', sourceName(currentTerms.mode));
+  text('people-terms', agreement ? Object.keys(agreement.members).join(', ') : 'Classmates A, B and C');
+  text('completion-rule', currentTerms.completionRule); text('visibility', currentTerms.visibility);
+  text('source-meaning', currentTerms.mode === 'self-report' ? 'Each person explicitly reports whether they met the rule. Reports are not independently checked. A missing report leaves the outcome unresolved.' : 'The facilitator adds two fictional movement entries. Receipt alone cannot establish whether the agreed walks took place. A disputed sample remains unresolved. No real phone is connected.');
+  show('proposal', !!state.pending);
+  if (state.pending) {
+    text('proposal-version', `Version ${state.pending.version} · Pending`);
+    text('proposal-acceptances', `Accepted this proposal: ${nameList(state.pending.accepted)}. Every remaining active member must accept, including the proposer.`);
+  }
+  const accepted = state.invitation.accepted.includes(person);
+  text('person-state', state.phase === 'invitation' ? (accepted ? 'You accepted this invitation. The period has not started.' : 'You have not responded. Accepting starts the period only when all three agree.') : !agreement ? 'The invitation did not start. Nobody joined. No reason is shown to the group.' : !value ? 'You are not a member of this replacement. Your earlier record remains in history.' : value.membership === 'withdrawn' ? 'You have withdrawn. Your earlier records remain visible under the original terms.' : state.phase === 'closed' ? 'This period is closed. Its terms and records stay available to read.' : `Your accepted agreement is version ${agreement.version}.`);
+  show('invitation-actions', state.phase === 'invitation');
+  $('read-terms').disabled = accepted;
+  $('accept').disabled = accepted || !$('read-terms').checked; $('decline').disabled = accepted;
+  show('active-actions', canAct); show('self-actions', currentTerms.mode === 'self-report'); show('device-actions', currentTerms.mode === 'sample-device');
+  $('report-complete').disabled = last?.kind === 'self-complete'; $('report-incomplete').disabled = last?.kind === 'self-incomplete';
+  $('dispute').disabled = last?.kind !== 'device-received';
+  show('replacement-actions', canAct && !!state.pending);
+  $('accept-proposal').disabled = !$('read-proposal').checked || !!state.pending?.accepted.includes(person);
+  $('mode').value = state.invitation.terms.mode;
+  $('mode').disabled = state.phase !== 'invitation' || state.invitation.accepted.length > 0;
+  $('propose').disabled = !canAct || !!state.pending || currentTerms.walks !== 2;
+  $('receive').disabled = !canAct || currentTerms.mode !== 'sample-device' || !!value?.records.length;
+  $('end').disabled = state.phase !== 'active';
+  text('group-intro', agreement ? (state.phase === 'active' ? 'Current membership and sourced records. There is no ranking.' : state.closeReason === 'all-withdrawn' ? 'Everyone withdrew. The agreement is closed; earlier records are retained.' : 'The period ended. An unresolved record stays unresolved.') : state.phase === 'closed' ? 'The invitation did not proceed. Nobody joined, and nobody has an activity outcome.' : 'Only willing responses are listed. The period starts after all three accept.');
+  if (agreement) renderMembers($('group-records'), agreement);
+  else { $('group-records').replaceChildren(node('p', `Accepted the invitation: ${nameList(state.invitation.accepted)}.`)); }
+  $('history').replaceChildren(); show('history-empty', !state.history.length);
+  state.history.forEach(old => {
+    const details = node('details', '', 'archived');
+    details.append(node('summary', `Version ${old.version} · Closed as replaced · ${old.terms.walks} walks`));
+    details.append(node('p', `${old.terms.period}. ${old.terms.completionRule} Source: ${sourceName(old.terms.mode)}.`));
+    details.append(node('small', old.terms.visibility));
+    details.append(node('p', 'These records belong only to this earlier period. They do not count toward its replacement.'));
+    const rows = document.createElement('div'); renderMembers(rows, old); details.append(rows); $('history').append(details);
+  });
+}
+function act(type, extra = {}) {
+  const before = engine.getState();
+  try {
+    const after = engine.dispatch({ type, person: $('person').value, ...extra });
+    const messages = {
+      'accept-invitation': after.phase === 'active' ? 'All three accepted. Version 1 is now active.' : 'Acceptance recorded. The period is waiting for all three.',
+      'decline-invitation': 'You declined without a reason. The invitation did not start. Reset to explore another invitation.',
+      'report': 'Your report is shown with its source. Earlier reports in this period remain in record history.',
+      'receive-sample': 'Sample data received. It does not establish completion.',
+      'dispute-sample': 'Sample marked disputed. The outcome remains unresolved.',
+      'propose': 'Three walks proposed. Your original agreement and its records remain active.',
+      'accept-proposal': after.pending ? 'Proposal acceptance recorded. The original agreement still applies.' : 'Everyone affected accepted. The earlier version is preserved below; the new period starts with fresh records.',
+      'decline-proposal': 'Proposal cancelled. The accepted terms and earlier records are unchanged.',
+      'withdraw': after.phase === 'closed' ? 'Everyone has withdrawn. The agreement is closed, with earlier records preserved.' : `You withdrew without a reason. Earlier records remain.${before.pending ? ' The pending proposal was cancelled; remaining members need a fresh proposal.' : ''}`,
+      'end': `The period is closed. Missing or disputed information stays unresolved.${before.pending ? ' The pending proposal was cancelled.' : ''}`,
+      'set-mode': 'Invitation source changed. Read its meaning before accepting.'
+    };
+    text('message', messages[type]);
+    $('read-terms').checked = false; $('read-proposal').checked = false;
+    render();
+  } catch (error) { text('message', error.message); }
+}
+$('person').addEventListener('change', () => { $('read-terms').checked = false; $('read-proposal').checked = false; text('message', `Now viewing Classmate ${$('person').value}. Their current agreement status is shown in the response panel.`); render(); });
+['read-terms', 'read-proposal'].forEach(id => $(id).addEventListener('change', render));
+const actions = { accept:'accept-invitation', decline:'decline-invitation', propose:'propose', 'accept-proposal':'accept-proposal', 'decline-proposal':'decline-proposal', withdraw:'withdraw', receive:'receive-sample', dispute:'dispute-sample', end:'end' };
+Object.entries(actions).forEach(([id, action]) => $(id).addEventListener('click', () => act(action)));
+$('report-complete').addEventListener('click', () => act('report', { outcome:'complete' }));
+$('report-incomplete').addEventListener('click', () => act('report', { outcome:'incomplete' }));
+$('mode').addEventListener('change', () => act('set-mode', { mode:$('mode').value }));
+$('reset').addEventListener('click', () => { engine = api.createEngine($('mode').value); $('read-terms').checked = false; $('read-proposal').checked = false; text('message', 'Example reset. All earlier responses, records and versions were cleared. Read the invitation before responding.'); render(); });
+render();
+</script>
+</body>
+</html>

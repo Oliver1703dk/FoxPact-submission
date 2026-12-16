@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three concept sketches · FoxPact</title>
+<style>
+:root{color-scheme:light;--ink:#17343b;--muted:#536368;--paper:#f6f3eb;--card:#fffefa;--line:#c9d2cb;--green:#22634e;--wash:#e5eee6;--warm:#f1e8d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:40px 24px 56px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:.3rem 0 1rem;letter-spacing:-.04em}h2{font-size:1.6rem;line-height:1.25;margin:0 0 12px}h3{font-size:1.1rem;margin:0 0 12px}
+p{margin:0 0 16px}.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}.muted{color:var(--muted)}.small{font-size:.9rem}
+button,input,select{font:inherit}button{min-height:44px;border:1px solid var(--ink);border-radius:8px;padding:10px 17px;background:var(--ink);color:white;cursor:pointer;font-weight:650}
+button:hover:not(:disabled){filter:brightness(1.12)}button:disabled{opacity:.48;cursor:not-allowed}button.secondary{background:transparent;color:var(--ink)}button.quiet{background:var(--card);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid #ab6d10;outline-offset:3px}button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}.tabs button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}.tabs button[aria-selected="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.tabs small{display:block;font-size:.75rem;font-weight:500;opacity:.8}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}.intro{max-width:680px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{padding:22px;border:1px solid var(--line);border-radius:12px}.tint{background:var(--wash)}.warm{background:var(--warm)}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0;font-weight:650}.route span{background:var(--wash);border-radius:100px;padding:8px 14px}.route b{font-weight:400}
+.step{color:var(--green);font-size:.8rem;font-weight:750;margin-bottom:10px}.result{border-left:3px solid var(--green);padding:12px 16px;background:var(--wash);margin-top:18px}
+label{display:block;font-weight:650;margin:0 0 7px}input[type="text"],select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #91a39a;border-radius:7px;background:white;color:var(--ink);margin-bottom:17px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:16px}.check input{width:20px;height:20px;margin:3px 0 0;flex-shrink:0;accent-color:var(--green)}
+.agreement{margin:16px 0;padding:15px;background:var(--wash);border-radius:8px}.agreement p{margin:3px 0}.people{padding:0;list-style:none;margin:15px 0}.people li{padding:12px 0;border-bottom:1px solid var(--line)}.people li:last-child{border-bottom:0}.people strong{display:block}.people small{display:block;color:var(--muted)}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;background:var(--wash);font-size:.8rem;font-weight:650;margin:5px 0}.notice{min-height:1.6em;margin-top:14px;color:var(--green);font-size:.9rem}footer{margin-top:22px;color:var(--muted);font-size:.85rem}[hidden]{display:none!important}
+details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.history-entry{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.history-entry h4{margin:0 0 10px}.history-entry p{margin:4px 0}
+@media(max-width:700px){main{padding:24px 16px}header{display:block}header button{margin-top:4px}.tabs{gap:6px}.tabs button{padding:10px;font-size:.85rem}.grid{grid-template-columns:1fr}.panel{padding:20px}.card{padding:18px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s ease}}
+</style>
+</head>
+<body>
+<main>
+<header><div><span class="eyebrow">FoxPact · concept sketches</span><h1>Try three different approaches.</h1><p class="muted">Design examples with example classmates and example records.</p></div><button id="reset-all" class="secondary">Reset all examples</button></header>
+<nav class="tabs" role="tablist" aria-label="Concepts">
+  <button id="tab-c1" role="tab" aria-selected="true" aria-controls="c1" tabindex="0"><small>C1 · Adaptable journey</small>Choose for today</button>
+  <button id="tab-c2" role="tab" aria-selected="false" aria-controls="c2" tabindex="-1"><small>C2 · Join one walk</small>One invitation</button>
+  <button id="tab-c3" role="tab" aria-selected="false" aria-controls="c3" tabindex="-1"><small>C3 · Shared agreement</small>Agree together</button>
+</nav>
+<section id="c1" class="panel" role="tabpanel" aria-labelledby="tab-c1">
+  <div class="intro"><h2>A journey that fits today.</h2><p class="muted">Explore a route choice after lectures. Each option is available on its own terms.</p></div>
+  <div id="journey-choice">
+    <p class="step">1 / 2 · Choose how today feels</p><h3>What feels possible?</h3>
+    <div class="choices" aria-label="Energy today">
+      <button class="quiet" data-energy="enough" aria-pressed="false">Enough energy</button>
+      <button class="quiet" data-energy="little" aria-pressed="false">Little energy</button>
+      <button class="quiet" data-energy="rest" aria-pressed="false">Rest today</button>
+    </div>
+    <p id="journey-preview" class="muted" aria-live="polite">Choose an option to see an example journey.</p>
+    <button id="journey-next" disabled>See this journey</button>
+  </div>
+  <div id="journey-result" hidden>
+    <p class="step">2 / 2 · Your choice for this journey</p><h3 id="journey-title" tabindex="-1"></h3>
+    <div id="journey-route" class="route" aria-label="Example route"></div><p id="journey-detail" class="muted"></p>
+    <button id="journey-back" class="secondary">Choose differently</button>
+  </div>
+</section>
+<section id="c2" class="panel" role="tabpanel" aria-labelledby="tab-c2" hidden>
+  <div class="intro"><h2>An invitation to one walk.</h2><p class="muted">A invites B and C to walk after lectures. A reply applies to this walk only.</p></div>
+  <div class="choices" aria-label="Whose view to inspect">
+    <button id="show-invitee" class="quiet" aria-pressed="true">Participant B's view</button>
+    <button id="show-group" class="quiet" aria-pressed="false">Group view</button>
+  </div>
+  <div id="invitee-view" class="card warm">
+    <p class="step">For B</p><h3>Would you like to join this walk?</h3><p>After lectures, with A and anyone else who chooses to come.</p>
+    <div class="actions"><button id="accept-walk">Join this walk</button><button id="decline-walk" class="secondary">Decline privately</button></div>
+    <p id="reply-status" class="notice" aria-live="polite">You have not replied.</p>
+    <p class="small muted">No reason is requested. Joining does not sign you up for another walk.</p>
+  </div>
+  <div id="group-view" class="card tint" hidden>
+    <p class="step">What A and the group see</p><h3>Joining this walk</h3><ul id="walk-joiners" class="people"></ul>
+    <p class="small muted">Only people who chose to join appear here. Anyone else may be undecided or may have declined. Another walk needs another invitation.</p>
+  </div>
+  <div class="actions"><button id="reset-invitation" class="quiet">Reset invitation</button></div>
+</section>
+<section id="c3" class="panel" role="tabpanel" aria-labelledby="tab-c3" hidden>
+  <div class="intro"><h2>Make the agreement clear first.</h2><p class="muted">Try proposed choices for an activity, a period and how completion is recorded. Each example participant decides whether to join.</p></div>
+  <div class="grid">
+    <div class="card">
+      <p class="step">1 · Set the example agreement</p>
+      <label for="goal">Activity goal</label><input id="goal" type="text" maxlength="70" value="Walk twice" autocomplete="off">
+      <label for="period">Period</label><input id="period" type="text" maxlength="40" value="One week" autocomplete="off">
+      <label for="completion-rule">What counts as complete?</label><input id="completion-rule" type="text" maxlength="130" value="Two walks finished within the period. No distance minimum." autocomplete="off">
+      <label for="record-mode">Record choice</label><select id="record-mode"><option value="self">Self-report</option><option value="phone">Example phone record</option></select>
+      <p id="mode-description" class="small muted"></p>
+      <p class="small muted">If you change an agreed choice, the previous agreement stays below. Everyone must accept the new terms before joining again.</p>
+      <p id="agreement-notice" class="notice" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <p class="step">2 · Read, agree, then join</p>
+      <label for="participant">Try as participant</label><select id="participant"><option>A</option><option>B</option><option>C</option></select>
+      <p id="agreement-version" class="step"></p>
+      <div id="agreement-summary" class="agreement" aria-live="polite"></div>
+      <label class="check" for="consent"><input id="consent" type="checkbox"><span>I agree to this activity goal, period, completion rule and record choice.</span></label>
+      <div class="actions"><button id="join-agreement" disabled>Join this agreement</button></div>
+      <p id="joining-status" class="notice" aria-live="polite"></p>
+      <button id="add-record" class="secondary" disabled>Report complete</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3 id="current-records-heading">Example participation and records</h3><p class="small muted">A missing record means we do not know yet. It is not a failure. Every record below is an example created with these controls.</p>
+    <ul id="agreement-people" class="people" aria-live="polite"></ul>
+  </div>
+  <details id="agreement-history" class="card">
+    <summary id="history-heading">Earlier agreements (0)</summary>
+    <p class="small muted">Earlier acceptances and records belong only to their stated version. They do not count toward the current agreement.</p>
+    <div id="history-list"></div>
+  </details>
+</section>
+<footer>Internal design exploration. These examples send no invitations, use no sensors, and make no claims about whether a concept helps people.</footer>
+<p id="reset-message" class="notice" role="status"></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function openTab(index, focus = false) {
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = i !== index;
+  });
+  if (focus) tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => openTab(index));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    if (next !== undefined) { event.preventDefault(); openTab(next, true); }
+  });
+});
+const journeys = {
+  enough: { title: 'Walk route', points: ['University', 'Longer way', 'Home'], detail: 'Take the longer way home if it suits you. You can choose differently at any point.' },
+  little: { title: 'Shorter route', points: ['University', 'Short walk', 'Home'], detail: 'Try a shorter walk on the way home. There is no requirement to turn it into the longer route.' },
+  rest: { title: 'Home', points: ['University', 'Home'], detail: 'Head home and rest. This choice stands on its own; there is nothing to make up.' }
+};
+let energy = null;
+document.querySelectorAll('[data-energy]').forEach(button => button.addEventListener('click', () => {
+  energy = button.dataset.energy;
+  document.querySelectorAll('[data-energy]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  $('journey-preview').textContent = journeys[energy].title + ' — ' + journeys[energy].detail;
+  $('journey-next').disabled = false;
+}));
+$('journey-next').addEventListener('click', () => {
+  if (!energy) return;
+  const route = journeys[energy]; $('journey-title').textContent = route.title; $('journey-detail').textContent = route.detail;
+  $('journey-route').replaceChildren();
+  route.points.forEach((point, index) => {
+    if (index) { const arrow = document.createElement('b'); arrow.textContent = '→'; arrow.setAttribute('aria-hidden', 'true'); $('journey-route').append(arrow); }
+    const label = document.createElement('span'); label.textContent = point; $('journey-route').append(label);
+  });
+  $('journey-choice').hidden = true; $('journey-result').hidden = false; $('journey-title').focus();
+});
+$('journey-back').addEventListener('click', () => { $('journey-result').hidden = true; $('journey-choice').hidden = false; document.querySelector('[data-energy="' + energy + '"]').focus(); });
+let reply = 'pending';
+function renderInvitation() {
+  $('reply-status').textContent = {pending:'You have not replied.', accepted:'You joined this walk only. A can see that you are coming.', declined:'You declined. Your reply and a reason are not shown to the group.'}[reply];
+  $('accept-walk').setAttribute('aria-pressed', String(reply === 'accepted'));
+  $('decline-walk').setAttribute('aria-pressed', String(reply === 'declined'));
+  $('walk-joiners').replaceChildren();
+  ['A', ...(reply === 'accepted' ? ['B'] : []), 'C'].forEach(person => {
+    const item = document.createElement('li'); item.textContent = 'Participant ' + person + (person === 'A' ? ' · inviting and joining' : ' · joining this walk'); $('walk-joiners').append(item);
+  });
+}
+function invitationView(group) {
+  $('invitee-view').hidden = group; $('group-view').hidden = !group;
+  $('show-invitee').setAttribute('aria-pressed', String(!group)); $('show-group').setAttribute('aria-pressed', String(group));
+}
+$('accept-walk').addEventListener('click', () => { reply = 'accepted'; renderInvitation(); });
+$('decline-walk').addEventListener('click', () => { reply = 'declined'; renderInvitation(); });
+$('show-invitee').addEventListener('click', () => invitationView(false));
+$('show-group').addEventListener('click', () => invitationView(true));
+$('reset-invitation').addEventListener('click', () => { reply = 'pending'; renderInvitation(); invitationView(false); });
+const names = ['A', 'B', 'C'];
+let version = 1, people = {}, history = [];
+function readTerms() { return { goal: $('goal').value.trim(), period: $('period').value.trim(), rule: $('completion-rule').value.trim(), mode: $('record-mode').value }; }
+let agreementTerms = readTerms();
+function blankPeople() { people = Object.fromEntries(names.map(name => [name, { version: null, stale: false, record: null }])); }
+function validAgreement() { return Boolean($('goal').value.trim() && $('period').value.trim() && $('completion-rule').value.trim()); }
+function renderHistory() {
+  $('history-heading').textContent = 'Earlier agreements (' + history.length + ')'; $('history-list').replaceChildren();
+  if (!history.length) { const empty = document.createElement('p'); empty.textContent = 'No earlier agreed version yet.'; $('history-list').append(empty); }
+  [...history].reverse().forEach(snapshot => {
+    const article = document.createElement('article'), heading = document.createElement('h4'); article.className = 'history-entry'; heading.textContent = 'Version ' + snapshot.version; article.append(heading);
+    ['Goal: ' + snapshot.terms.goal, 'Period: ' + snapshot.terms.period, 'Complete when: ' + snapshot.terms.rule, 'Record: ' + (snapshot.terms.mode === 'self' ? 'self-report' : 'example phone record')].forEach(text => {
+      const line = document.createElement('p'); line.textContent = text; article.append(line);
+    });
+    const list = document.createElement('ul'); list.className = 'people';
+    snapshot.accepted.forEach(entry => {
+      const row = document.createElement('li');
+      const state = !entry.record ? 'Awaiting record · no outcome assumed' : entry.record === 'self' ? 'Reported complete · example self-report, not independently checked' : 'Confirmed · simulated phone record only';
+      row.textContent = 'Participant ' + entry.name + ' agreed · ' + state; list.append(row);
+    });
+    article.append(list); $('history-list').append(article);
+  });
+}
+function renderAgreement() {
+  const mode = $('record-mode').value, person = people[$('participant').value], joined = person.version === version;
+  if (joined) $('consent').checked = true;
+  $('agreement-version').textContent = 'Agreement · Version ' + version;
+  $('current-records-heading').textContent = 'Current participation and records · Version ' + version;
+  $('mode-description').textContent = mode === 'self' ? 'A participant can report completion. Their report remains labelled as a self-report.' : 'The control adds a fictional phone record. It does not read a real phone or measure activity.';
+  $('agreement-summary').replaceChildren();
+  [$('goal').value.trim() || 'Add an activity goal', $('period').value.trim() || 'Add a period', 'Complete when: ' + ($('completion-rule').value.trim() || 'add a completion rule'), mode === 'self' ? 'Record: self-report' : 'Record: example phone record'].forEach(text => {
+    const line = document.createElement('p'); line.textContent = text; $('agreement-summary').append(line);
+  });
+  $('consent').disabled = !validAgreement() || joined;
+  $('join-agreement').disabled = !validAgreement() || !$('consent').checked || joined;
+  $('joining-status').textContent = joined ? 'Participant ' + $('participant').value + ' agreed and joined.' : person.stale ? 'The agreement changed. Read it and agree again to rejoin.' : 'Read the choices before joining.';
+  $('add-record').textContent = mode === 'self' ? 'Report complete' : 'Add example phone record';
+  $('add-record').disabled = !joined || Boolean(person.record);
+  $('agreement-people').replaceChildren();
+  names.forEach(name => {
+    const entry = people[name], active = entry.version === version;
+    const row = document.createElement('li'), title = document.createElement('strong'), status = document.createElement('span'), source = document.createElement('small');
+    title.textContent = 'Participant ' + name; status.className = 'tag';
+    status.textContent = !active ? (entry.stale ? 'Needs renewed agreement' : 'Not joined') : !entry.record ? 'Awaiting record' : entry.record === 'self' ? 'Reported complete' : 'Confirmed';
+    source.textContent = !active ? 'No current agreement.' : !entry.record ? 'No example record yet; no outcome is assumed.' : entry.record === 'self' ? 'Source: example self-report by ' + name + '. Not independently checked.' : 'Source: simulated phone record. Confirmed within this example only.';
+    row.append(title, status, source); $('agreement-people').append(row);
+  });
+  renderHistory();
+}
+function changeAgreement() {
+  const accepted = names.filter(name => people[name].version === version).map(name => ({ name, record: people[name].record }));
+  if (accepted.length) { history.push({ version, terms: { ...agreementTerms }, accepted }); version++; }
+  names.forEach(name => { people[name] = { version: null, stale: people[name].version !== null || people[name].stale, record: null }; });
+  agreementTerms = readTerms(); $('consent').checked = false;
+  $('agreement-notice').textContent = accepted.length ? 'The previous agreement stays below. Everyone must accept version ' + version + ' before joining again.' : 'Version ' + version + ' choices updated. Read the new terms before agreeing.';
+  renderAgreement();
+}
+['goal', 'period', 'completion-rule'].forEach(id => $(id).addEventListener('input', changeAgreement));
+$('record-mode').addEventListener('change', changeAgreement);
+$('participant').addEventListener('change', () => { $('consent').checked = false; renderAgreement(); });
+$('consent').addEventListener('change', renderAgreement);
+$('join-agreement').addEventListener('click', () => {
+  if (!validAgreement() || !$('consent').checked) return;
+  people[$('participant').value] = { version, stale: false, record: null }; $('consent').checked = false; renderAgreement();
+});
+$('add-record').addEventListener('click', () => {
+  const person = people[$('participant').value]; if (person.version !== version) return;
+  person.record = $('record-mode').value; renderAgreement();
+});
+$('reset-all').addEventListener('click', () => {
+  energy = null; $('journey-choice').hidden = false; $('journey-result').hidden = true; $('journey-next').disabled = true;
+  $('journey-preview').textContent = 'Choose an option to see an example journey.';
+  document.querySelectorAll('[data-energy]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+  reply = 'pending'; renderInvitation(); invitationView(false);
+  version = 1; history = []; blankPeople(); $('goal').value = 'Walk twice'; $('period').value = 'One week'; $('completion-rule').value = 'Two walks finished within the period. No distance minimum.'; $('record-mode').value = 'self'; $('participant').value = 'A'; $('consent').checked = false; $('agreement-notice').textContent = ''; $('agreement-history').open = false; agreementTerms = readTerms(); renderAgreement();
+  $('reset-message').textContent = 'All three examples are reset.';
+});
+blankPeople(); renderInvitation(); renderAgreement();
+</script>
+</body>
+</html>
